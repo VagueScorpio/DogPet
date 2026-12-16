@@ -528,7 +528,12 @@ func _spin_row(
 	var row: HBoxContainer = UiBits.row(into)
 	row.add_child(UiBits.dim(label, 13, 110, false))
 	var box: SpinBox = _spin(row, value, low, high, step)
-	row.add_child(UiBits.dim(hint, 11))
+	# A label that wraps asks for no width of its own, so without a share of the
+	# row it is given none and wraps one letter to a line. *(v1.48)*
+	var note: Label = UiBits.dim(hint, 11)
+	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	note.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(note)
 	return box
 
 

@@ -2,6 +2,7 @@ DOGPET CHANGELOG
 ================
 
 TABLE OF CONTENTS
+  v1.48 - Two small faults in the import wizard, seen on screen
   v1.47 - The wizard shows the strip it is about to write
   v1.46 - Every imported dog lands in the same place
   v1.45 - Two more dogs, both drawn in the house
@@ -50,6 +51,35 @@ TABLE OF CONTENTS
   v1.2 - GitHub repo and auto-save
   v1.1 - Pug credit and license links
   v1.0 - Starter kit and build blueprint
+
+
+-------------------------------------------------------------
+v1.48 - Two small faults in the import wizard, seen on screen
+-------------------------------------------------------------
+
+What
+  - scripts/import_wizard.gd: setting every picture to "Not used" and then
+    giving one its old job back now brings its strip back.
+  - scripts/import_form.gd: the hint beside a number box ("How tall the dog
+    is drawn, in pixels") takes the rest of its row.
+  - tests/test_integration.gd: three checks in the wizard scenario.
+
+Why
+  - v1.47's preview had been tested but never looked at. Running the real
+    wizard in a window, with the raccoon sheet, the beagle and the aged
+    puppy, showed the preview itself is right, and these two faults.
+  - The wizard remembers the strips on screen so that typing a name does not
+    redraw them. It did not forget them when it went back to showing the
+    files, so the same job given again looked like no change at all.
+  - A label that wraps asks for no width. With no share of the row it got
+    none, wrapped one letter to a line, and made the row very tall. This
+    was older than the preview.
+
+How
+  - The remembered strips are cleared along with the strips themselves.
+  - The hint expands to fill its row, centred against the box.
+  - The checks for both faults failed before the fixes and pass after them.
+    All eleven suites pass: 1184 checks, 0 failures.
 
 
 ------------------------------------------------------------

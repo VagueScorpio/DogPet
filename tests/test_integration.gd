@@ -457,6 +457,29 @@ func _import_wizard_installs() -> void:
 	_ok("each named for the job it was given",
 		(stage.get_child(0).get_child(0) as Label).text.begins_with("Idle"))
 
+	# v1.48: taking every job away shows the chosen files again, and giving
+	# one back has to bring its strip back. The wizard remembered the strips
+	# from before and decided there was nothing to redraw.
+	var walk_job: int = form._pictures[1]["job"].selected
+	var idle_job: int = form._pictures[0]["job"].selected
+	for picture in form._pictures:
+		picture["job"].select(0)
+	wizard._on_form_changed()
+	await _settle()
+	_ok("with no jobs given it shows the files instead",
+		not (wizard._preview.get_child(0) is ScrollContainer))
+	form._pictures[0]["job"].select(idle_job)
+	form._pictures[1]["job"].select(walk_job)
+	wizard._on_form_changed()
+	await _settle()
+	_ok("and giving the same jobs back brings the strips back",
+		wizard._preview.get_child(0) is ScrollContainer)
+
+	# v1.48: the hint beside a number box had no share of the row, so it
+	# wrapped one letter to a line and made the row hundreds of pixels tall.
+	var number_row: Control = form._display_px.get_parent()
+	_ok("a number box and its hint fit on a normal row", number_row.size.y < 80.0)
+
 	wizard._go_next()
 	await _settle()
 	_ok("it says it is done", wizard._step == 3)

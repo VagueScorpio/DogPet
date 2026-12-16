@@ -282,6 +282,9 @@ func _show_pictures() -> void:
 func _show_cut() -> void:
 	var strips: Array = _cuts.of_sheets(_form.answers().get("sheets", []))
 	if strips.is_empty():
+		# Forgotten as well as replaced, or giving the same job back would look
+		# like no change and leave the files on screen. *(v1.48)*
+		_shown = []
 		_show_pictures()
 		return
 	# Every change to the form arrives here, a letter typed into the name box
